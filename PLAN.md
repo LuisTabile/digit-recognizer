@@ -19,7 +19,7 @@ Build a reproducible multiclass image-classification workflow for Kaggle's [Digi
 1. **Create an isolated repository.** Keep this Kaggle task under its own `digit-recognizer/` directory and initialize a dedicated Git repository.
 2. **Acquire and inspect the official files.** Download the competition archive through the competition page. Confirm row counts, pixel column names and order, target classes, missing values, and the sample submission schema before finalizing the input contract.
 3. **Build a layered Python package.** Separate data loading and validation, image preparation, candidate model construction and evaluation, submission validation, and the command-line workflow into focused modules.
-4. **Establish baselines and compare image classifiers.** Start with multinomial logistic regression on normalized pixels. Compare it with a compact convolutional neural network (CNN) that can train on CPU and optionally use CUDA when available. Avoid full-data RBF SVC as a default because its training cost grows poorly for 42,000 images.
+4. **Establish baselines and compare image classifiers.** Start with a logistic-loss linear classifier trained with stochastic gradient descent on normalized pixels. Compare it with a compact convolutional neural network (CNN) that can train on CPU and optionally use CUDA when available. Avoid full-data RBF SVC as a default because its training cost grows poorly for 42,000 images.
 5. **Use leakage-safe evaluation.** Compare candidates with the same three shuffled stratified folds and a fixed seed to keep CPU runtimes manageable. Within each fold, use only that fold's training data for optimization and early stopping. Report mean accuracy and fold variability, and choose candidates without using Kaggle test labels or repeatedly tuning to leaderboard feedback.
 6. **Train and validate the final candidate.** Refit the selected model on all labeled rows, preserve the test-file order, generate `ImageId,Label`, and validate row count, IDs, column order, and integer labels from 0 through 9.
 7. **Document and verify the deliverable.** Write the README, model/evaluation notes, setup instructions, and experiment history in English. Add synthetic tests for data contracts, image transformations, model behavior, and submission output; run the tests and style checks before delivery.
@@ -56,7 +56,7 @@ The downloaded files contain 42,000 training images with 785 columns (`label` pl
 - [x] Inspect the competition overview, metric, submission schema, image dimensions, and data license.
 - [x] Create the task-specific directory and initialize its Git repository.
 - [x] Download and inspect the official data files.
-- [ ] Implement data contracts, image preparation, candidate evaluation, and submission generation.
-- [ ] Add and run synthetic tests and code-quality checks.
-- [ ] Run the official-data workflow and record measured validation results.
+- [x] Implement data contracts, image preparation, candidate evaluation, and submission generation.
+- [x] Add and run synthetic tests and code-quality checks (19 tests pass; Ruff checks pass).
+- [x] Run the official-data workflow and record measured validation results (CNN mean accuracy 0.9835; linear baseline 0.8840; 28,000-row submission validated).
 - [ ] Submit a validated candidate through Kaggle and record its public score.
