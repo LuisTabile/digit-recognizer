@@ -59,4 +59,4 @@ The downloaded files contain 42,000 training images with 785 columns (`label` pl
 - [x] Implement data contracts, image preparation, candidate evaluation, and submission generation.
 - [x] Add and run synthetic tests and code-quality checks (19 tests pass; Ruff checks pass).
 - [x] Run the official-data workflow and record measured validation results (CNN mean accuracy 0.9835; linear baseline 0.8840; 28,000-row submission validated).
-- [ ] Submit a validated candidate through Kaggle and record its public score.
+- [x] Submit a validated candidate through Kaggle and record its public score (submission succeeded; public score 0.98717).

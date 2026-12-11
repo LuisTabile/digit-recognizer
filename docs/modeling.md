@@ -31,7 +31,11 @@ The initial official-data run used all 42,000 labeled rows, three folds, seed 42
 | Logistic-loss SGD baseline | 0.8806, 0.8888, 0.8825 | 0.8840 | 0.0035 |
 | Compact CNN | 0.9827, 0.9840, 0.9839 | 0.9835 | 0.0006 |
 
-The CNN was selected and refit for three epochs on the full training set. It generated 28,000 predictions with sequential IDs and all labels in the valid 0–9 range. The validated file is `output/submission.csv`; the machine-readable run details are in `reports/validation.json`. No Kaggle leaderboard score is claimed for this run.
+The CNN was selected and refit for three epochs on the full training set. It generated 28,000 predictions with sequential IDs and all labels in the valid 0–9 range. The validated file is `output/submission.csv`; the machine-readable run details are in `reports/validation.json`.
+
+## Kaggle submission
+
+The generated `submission.csv` was uploaded through the Kaggle competition page. Kaggle marked the submission **Success** and returned a public score of **0.98717**. This leaderboard result evaluates Kaggle's test labels and is recorded separately from the training-only cross-validation estimate above.
 
 ## Reproducibility and interpretation
 
